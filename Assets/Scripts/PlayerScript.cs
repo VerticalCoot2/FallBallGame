@@ -16,11 +16,28 @@ public class PlayerScript : MonoBehaviour
     private static int level = 1;
     private static int bestLevel = 0;
 
+    
+
+    void Update()
+    {
+        if (bestLevel < level) bestLevel = level;
+        LevelText.text = "Level: " + level;
+        BestLevelText.text = "Best Level: " + bestLevel;
+    }
+
+
+    IEnumerator Reset()
+    {
+        yield return new WaitForSeconds(0.1f);
+        hasCollide = false;
+    }
+
+
     void OnCollisionEnter(Collision collision)
     {
         if (!hasCollide)
         {
-            switch(collision.gameObject.tag)
+            switch (collision.gameObject.tag)
             {
                 case "badPlatform":
                     level = 1;
@@ -33,21 +50,10 @@ public class PlayerScript : MonoBehaviour
             }
 
             hasCollide = true;
-            GetComponent<Rigidbody>().velocity = Vector3.zero;
+            //GetComponent<Rigidbody>().velocity = Vector3.zero;
             GetComponent<Rigidbody>().AddForce(jumpForce, ForceMode.Impulse);
             StartCoroutine(Reset());
-        }
-    }
-    IEnumerator Reset()
-    {
-        yield return new WaitForSeconds(0.1f);
-        hasCollide = false;
-    }
 
-    void Update()
-    {
-        if (bestLevel < level) bestLevel = level;
-        LevelText.text = "Level: " + level;
-        BestLevelText.text = "Best Level: " + bestLevel;
+        }
     }
 }
