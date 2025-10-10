@@ -50,7 +50,7 @@ public class PlayerScript : MonoBehaviour
             }
 
             hasCollide = true;
-            //GetComponent<Rigidbody>().velocity = Vector3.zero;
+            GetComponent<Rigidbody>().velocity = Vector3.zero;
             GetComponent<Rigidbody>().AddForce(jumpForce, ForceMode.Impulse);
             StartCoroutine(Reset());
 
